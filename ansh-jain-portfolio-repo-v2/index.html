@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ansh Jain | Business &amp; Supply Chain Analytics Portfolio</title>
+  <meta name="description" content="Portfolio of Ansh Jain — MBA (Business Analytics) candidate at LPU and B.Voc (Material Management) graduate from University of Delhi. Supply chain, operations, B2B e-commerce, and analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B1120',
+            surfaceDark: '#111827',
+            borderDark: '#1E293B',
+            cyanSignal: '#06B6D4',
+            amberAlert: '#F59E0B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .bg-dot-grid-dark {
+      background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .bg-dot-grid-light {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+    .animate-pulse-dot {
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#0B1120] dark:text-[#F8FAFC] bg-dot-grid-light dark:bg-dot-grid-dark transition-colors duration-300 antialiased selection:bg-cyan-500/20 selection:text-cyan-400">
+
+  <!-- Top HUD Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#F8FAFC]/85 dark:bg-[#0B1120]/85 border-b border-slate-200 dark:border-[#1E293B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="#overview" class="font-mono text-xs sm:text-sm font-semibold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 shrink-0">
+          <span class="inline-block w-2 h-2 rounded-full bg-cyan-600 dark:bg-cyan-400"></span>
+          <span>ANSH_JAIN // ANALYTICS_OS</span>
+        </a>
+        <span class="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+          OPEN: BUSINESS, OPS &amp; SUPPLY CHAIN ANALYTICS
+        </span>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-mono text-slate-600 dark:text-slate-400">
+        <a href="#overview" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">01. Overview</a>
+        <a href="#pipeline" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">02. Journey</a>
+        <a href="#caselab" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">03. Case Lab</a>
+        <a href="#skills" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">04. Skills</a>
+        <a href="#credentials" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">05. Credentials</a>
+        <a href="#connect" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">06. Connect</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="https://www.linkedin.com/in/ansh-jain-25a2aa290" target="_blank" rel="noopener noreferrer"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">
+          LinkedIn
+        </a>
+        <a href="mailto:jainansh0234@gmail.com"
+           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-600 hover:bg-cyan-500 text-white font-medium transition-colors">
+          Email
+        </a>
+        <button id="themeToggle" type="button" aria-label="Toggle color theme"
+                class="p-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-200 hover:border-cyan-600 dark:hover:border-cyan-400 transition-colors">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-20">
+
+    <!-- 01. Hero & Executive KPI Overview -->
+    <section id="overview" class="space-y-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md font-mono text-xs bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 border border-cyan-500/25">
+            <span>GHAZIABAD, UTTAR PRADESH, INDIA</span>
+            <span>•</span>
+            <span>ANALYTICS &amp; SUPPLY CHAIN</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] text-slate-900 dark:text-white">
+            Connecting Physical Supply Chains with <span class="text-cyan-600 dark:text-cyan-400">Digital Intelligence.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl">
+            I’m <strong>Ansh Jain</strong>—an MBA (Business Analytics) candidate at Lovely Professional University and a B.Voc (Material Management) graduate from the College of Vocational Studies, University of Delhi. With hands-on B2B e-commerce seller-onboarding and operations experience at DropDash Technologies, I focus on asking <em>“what does the data say?”</em> before making practical operational decisions.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#caselab"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm transition-colors">
+              <span>Launch Case Lab</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#pipeline"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-800 dark:text-slate-100 transition-colors">
+              <span>Inspect Career Pipeline</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Command Summary Card -->
+        <aside class="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-5 space-y-4 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-200 dark:border-[#1E293B] pb-3">
+            <span class="font-mono text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">SYSTEM_PROFILE.JSON</span>
+            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">ACTIVE</span>
+          </div>
+          <dl class="space-y-3 text-sm">
+            <div>
+              <dt class="font-mono text-[11px] text-slate-500 dark:text-slate-400">CORE_ANALYTICS_STACK</dt>
+              <dd class="font-medium text-slate-900 dark:text-slate-100 mt-0.5">MS Excel • SQL • Power BI • Tableau • Python</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] text-slate-500 dark:text-slate-400">DOMAIN_SPECIALIZATION</dt>
+              <dd class="font-medium text-slate-900 dark:text-slate-100 mt-0.5">Warehousing, Logistics, Materials &amp; Seller Ops</dd>
+            </div>
+            <div>
+              <dt class="font-mono text-[11px] text-slate-500 dark:text-slate-400">TARGET_ROLES</dt>
+              <dd class="font-medium text-slate-900 dark:text-slate-100 mt-0.5">Business, Operations &amp; Supply Chain Analytics</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      <!-- 4-Column KPI Strip -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-4">
+          <div class="font-mono text-[11px] text-cyan-700 dark:text-cyan-400 uppercase">01 // DOMAIN CORE</div>
+          <div class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">Material Mgmt &amp; Logistics</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">B.Voc, College of Vocational Studies (DU)</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-4">
+          <div class="font-mono text-[11px] text-cyan-700 dark:text-cyan-400 uppercase">02 // CURRENT TRACK</div>
+          <div class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">MBA Business Analytics</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Lovely Professional University (2026–2028)</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-4">
+          <div class="font-mono text-[11px] text-amber-600 dark:text-amber-400 uppercase">03 // FIELD EXPOSURE</div>
+          <div class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">B2B E-Commerce &amp; Seller Ops</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">DropDash Technologies Pvt Ltd (Feb–May 2026)</div>
+        </div>
+        <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-4">
+          <div class="font-mono text-[11px] text-cyan-700 dark:text-cyan-400 uppercase">04 // CREDENTIALS</div>
+          <div class="font-display text-lg font-bold text-slate-900 dark:text-white mt-1">8 Supply Chain &amp; Finance</div>
+          <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Incl. CSCMP Warehousing Certificate</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Interactive Experience — Operational Flow Pipeline -->
+    <section id="pipeline" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-[#1E293B] pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyan-700 dark:text-cyan-400">02 // OPERATIONAL_FLOW_PIPELINE</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Experience &amp; Leadership Nodes</h2>
+        </div>
+        <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Click any stage node to inspect operational context</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Stage Selector Nodes -->
+        <div class="lg:col-span-5 space-y-3">
+          <button type="button" data-stage="0"
+                  class="stage-btn w-full text-left rounded-xl border p-4 transition-all border-cyan-600 dark:border-cyan-400 bg-cyan-500/10">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-cyan-700 dark:text-cyan-400 font-semibold">NODE_01 • FEB 2026 – MAY 2026</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px]">B2B OPS</span>
+            </div>
+            <div class="font-display font-bold text-slate-900 dark:text-white mt-1.5">Operations &amp; Seller Onboarding Intern</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">DropDash Technologies Pvt Ltd, Noida</div>
+          </button>
+
+          <button type="button" data-stage="1"
+                  class="stage-btn w-full text-left rounded-xl border p-4 transition-all border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] hover:border-cyan-600/50 dark:hover:border-cyan-400/50">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-500 dark:text-slate-400">NODE_02 • JUL 2024 – JUL 2025</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">LEADERSHIP</span>
+            </div>
+            <div class="font-display font-bold text-slate-900 dark:text-white mt-1.5">Head of Operations</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">VV - Vociferous Vocationals, College of Vocational Studies</div>
+          </button>
+
+          <button type="button" data-stage="2"
+                  class="stage-btn w-full text-left rounded-xl border p-4 transition-all border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] hover:border-cyan-600/50 dark:hover:border-cyan-400/50">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-slate-500 dark:text-slate-400">NODE_03 • 2023 – 2024</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px]">EXECUTION</span>
+            </div>
+            <div class="font-display font-bold text-slate-900 dark:text-white mt-1.5">Member</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">M.Soc - The Management Society of CVS</div>
+          </button>
+        </div>
+
+        <!-- Stage Inspector Panel -->
+        <div id="stageInspector" class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-[#1E293B] pb-4">
+            <div>
+              <span id="stageCode" class="font-mono text-xs text-cyan-700 dark:text-cyan-400">NODE_01 // FEB 2026 – MAY 2026</span>
+              <h3 id="stageTitle" class="font-display text-xl font-bold text-slate-900 dark:text-white mt-1">Operations &amp; Seller Onboarding Intern — DropDash Technologies Pvt Ltd</h3>
+            </div>
+            <span id="stageLocation" class="font-mono text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Noida, UP</span>
+          </div>
+
+          <p id="stageSummary" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            Supported day-to-day operations within the seller management team of a B2B e-commerce company, coordinating seller onboarding and resolving operational issues impacting orders and seller performance.
+          </p>
+
+          <div class="space-y-2.5">
+            <div class="font-mono text-xs uppercase text-slate-500 dark:text-slate-400">KEY_OPERATIONAL_TAKEAWAYS</div>
+            <ul id="stageBullets" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5">
+              <li>Coordinated seller onboarding workflows to keep marketplace catalog and operational readiness moving smoothly.</li>
+              <li>Resolved day-to-day issues affecting orders and seller performance across B2B e-commerce operations.</li>
+              <li>Built practical insight into how sellers, orders, and operational metrics connect—reinforcing a data-first decision habit.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. The Case Lab — SQL-Style Filter & Interactive Modal -->
+    <section id="caselab" class="space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 dark:border-[#1E293B] pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyan-700 dark:text-cyan-400">03 // THE_CASE_LAB</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Analytics &amp; Supply Chain Case Studies</h2>
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Structured analytical modules ready for live datasets, SQL queries &amp; BI dashboards</p>
+      </div>
+
+      <!-- SQL Filter Bar -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter case studies">
+        <button type="button" data-filter="all"
+                class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs border border-cyan-600 dark:border-cyan-400 bg-cyan-600 text-white">
+          SELECT * FROM Projects
+        </button>
+        <button type="button" data-filter="ecommerce"
+                class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-cyan-600 dark:hover:border-cyan-400">
+          WHERE Domain = 'B2B E-Commerce'
+        </button>
+        <button type="button" data-filter="warehousing"
+                class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-cyan-600 dark:hover:border-cyan-400">
+          WHERE Domain = 'Warehousing &amp; Inventory'
+        </button>
+        <button type="button" data-filter="bi"
+                class="filter-btn px-3.5 py-2 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#111827] text-slate-700 dark:text-slate-300 hover:border-cyan-600 dark:hover:border-cyan-400">
+          WHERE Tool IN ('SQL', 'Power BI', 'Python')
+        </button>
+      </div>
+
+      <!-- Case Cards Grid -->
+      <div id="casesGrid" class="grid md:grid-cols-3 gap-6">
+        <!-- Case 01 -->
+        <article data-domains="ecommerce bi"
+                 class="case-card rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-5 flex flex-col justify-between gap-5 hover:border-cyan-600 dark:hover:border-cyan-400 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-cyan-700 dark:text-cyan-400">CASE_01 // B2B SELLER OPS</span>
+              <span class="text-slate-500 dark:text-slate-400">SQL • Excel • Power BI</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+              Seller Onboarding &amp; Order Friction Diagnostics
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Framework for diagnosing onboarding bottlenecks, order exceptions, and seller performance KPIs across B2B marketplace workflows.
+            </p>
+            <div class="rounded-lg bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-[#1E293B] p-3">
+              <div class="flex justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400 mb-1.5">
+                <span>ONBOARDING &amp; ORDER SLA TREND</span>
+                <span class="text-emerald-600 dark:text-emerald-400">KPI VIEW</span>
+              </div>
+              <svg viewBox="0 0 240 48" class="w-full h-11 overflow-visible">
+                <polyline fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                          points="4,38 44,31 84,34 124,20 164,23 204,11 236,7" />
+                <circle cx="236" cy="7" r="3.5" fill="#06B6D4" />
+              </svg>
+            </div>
+          </div>
+          <button type="button" data-open-case="0"
+                  class="open-case-btn w-full py-2 px-3 rounded-lg font-mono text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-400 text-slate-800 dark:text-slate-200 transition-colors">
+            Inspect Case Brief →
+          </button>
+        </article>
+
+        <!-- Case 02 -->
+        <article data-domains="warehousing bi"
+                 class="case-card rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-5 flex flex-col justify-between gap-5 hover:border-cyan-600 dark:hover:border-cyan-400 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-cyan-700 dark:text-cyan-400">CASE_02 // WAREHOUSING</span>
+              <span class="text-slate-500 dark:text-slate-400">Python • Excel • Tableau</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+              Warehousing Operations &amp; Inventory Flow Model
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Applying CSCMP warehousing principles and material management concepts to balance stock availability, storage space, and holding costs.
+            </p>
+            <div class="rounded-lg bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-[#1E293B] p-3">
+              <div class="flex justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400 mb-1.5">
+                <span>ABC / VELOCITY ALLOCATION</span>
+                <span class="text-cyan-600 dark:text-cyan-400">FLOW MODEL</span>
+              </div>
+              <svg viewBox="0 0 240 48" class="w-full h-11">
+                <rect x="12" y="10" width="34" height="32" rx="3" fill="#06B6D4" opacity="0.9" />
+                <rect x="58" y="18" width="34" height="24" rx="3" fill="#06B6D4" opacity="0.65" />
+                <rect x="104" y="24" width="34" height="18" rx="3" fill="#06B6D4" opacity="0.45" />
+                <rect x="150" y="14" width="34" height="28" rx="3" fill="#F59E0B" opacity="0.8" />
+                <rect x="196" y="20" width="34" height="22" rx="3" fill="#06B6D4" opacity="0.7" />
+              </svg>
+            </div>
+          </div>
+          <button type="button" data-open-case="1"
+                  class="open-case-btn w-full py-2 px-3 rounded-lg font-mono text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-400 text-slate-800 dark:text-slate-200 transition-colors">
+            Inspect Case Brief →
+          </button>
+        </article>
+
+        <!-- Case 03 -->
+        <article data-domains="warehousing ecommerce bi"
+                 class="case-card rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-5 flex flex-col justify-between gap-5 hover:border-cyan-600 dark:hover:border-cyan-400 transition-colors">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between font-mono text-xs">
+              <span class="text-amber-600 dark:text-amber-400">CASE_03 // AI &amp; SUSTAINABILITY</span>
+              <span class="text-slate-500 dark:text-slate-400">Power BI • Finance • AI</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white">
+              AI-Driven &amp; Sustainable Supply Chain Trade-Offs
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              Evaluating operational efficiency, cost trade-offs, and sustainability metrics across modern supply chain and logistics decision points.
+            </p>
+            <div class="rounded-lg bg-slate-50 dark:bg-[#0B1120] border border-slate-200/80 dark:border-[#1E293B] p-3">
+              <div class="flex justify-between font-mono text-[10px] text-slate-500 dark:text-slate-400 mb-1.5">
+                <span>COST VS. SUSTAINABILITY INDEX</span>
+                <span class="text-amber-600 dark:text-amber-400">SCENARIO</span>
+              </div>
+              <svg viewBox="0 0 240 48" class="w-full h-11">
+                <line x1="10" y1="38" x2="230" y2="38" stroke="#64748B" stroke-width="1" stroke-dasharray="3 3" />
+                <circle cx="55" cy="28" r="7" fill="#06B6D4" opacity="0.8" />
+                <circle cx="125" cy="18" r="9" fill="#F59E0B" opacity="0.85" />
+                <circle cx="190" cy="14" r="6" fill="#10B981" opacity="0.85" />
+              </svg>
+            </div>
+          </div>
+          <button type="button" data-open-case="2"
+                  class="open-case-btn w-full py-2 px-3 rounded-lg font-mono text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 hover:text-cyan-700 dark:hover:text-cyan-400 text-slate-800 dark:text-slate-200 transition-colors">
+            Inspect Case Brief →
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Interactive Skill Matrix -->
+    <section id="skills" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 dark:border-[#1E293B] pb-4">
+        <div>
+          <div class="font-mono text-xs text-cyan-700 dark:text-cyan-400">04 // SKILL_QUERY_MATRIX</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Domain Architecture &amp; Analytical Stack</h2>
+        </div>
+        <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Click any skill tag to view how it applies in practice</p>
+      </div>
+
+      <div id="skillContextBanner" class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-4 py-3 text-xs sm:text-sm text-slate-800 dark:text-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <span><strong class="font-mono text-cyan-800 dark:text-cyan-300">SELECTED:</strong> <span id="activeSkillName">SQL</span> — <span id="activeSkillDesc">Querying, filtering, and aggregating operational and order datasets to answer business questions before making decisions.</span></span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Supply Chain & Operations -->
+        <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 space-y-4">
+          <div class="font-mono text-xs uppercase text-cyan-700 dark:text-cyan-400">SUPPLY CHAIN &amp; OPERATIONS</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-skill="Warehousing" data-desc="Grounded in B.Voc Material Management and the CSCMP Supply Chain Foundations: Warehousing Operations Professional Certificate." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Warehousing</button>
+            <button type="button" data-skill="Supply Chain Management" data-desc="End-to-end supply chain understanding built across Delhi University coursework, LPU MBA study, and LinkedIn Learning tracks." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Supply Chain Management</button>
+            <button type="button" data-skill="Logistics" data-desc="Connecting movement, coordination, and operational reliability across logistics and supply workflows." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Logistics</button>
+            <button type="button" data-skill="Materials Management" data-desc="Core undergraduate specialization (B.Voc in Material Management, College of Vocational Studies, University of Delhi)." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Materials Management</button>
+            <button type="button" data-skill="Seller Management" data-desc="Hands-on experience coordinating seller onboarding and resolving operational issues at DropDash Technologies Pvt Ltd." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Seller Management</button>
+            <button type="button" data-skill="B2B E-commerce Operations" data-desc="Practical understanding of how sellers, orders, and daily operational metrics interact in a B2B marketplace." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">B2B E-commerce Operations</button>
+            <button type="button" data-skill="Sustainable Supply Chains" data-desc="Informed by Fundamentals of Sustainable Supply Chains training and long-term operational efficiency." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Sustainable Supply Chains</button>
+          </div>
+        </div>
+
+        <!-- Analytics, Tools & Core Strengths -->
+        <div class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 space-y-4">
+          <div class="font-mono text-xs uppercase text-amber-600 dark:text-amber-400">ANALYTICS, TOOLS &amp; CORE STRENGTHS</div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-skill="MS Excel" data-desc="Structured data organization, operational trackers, summaries, and analytical reporting." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">MS Excel</button>
+            <button type="button" data-skill="SQL" data-desc="Querying, filtering, and aggregating operational and order datasets to answer business questions before making decisions." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-cyan-600 dark:border-cyan-400 bg-cyan-500/10 text-cyan-800 dark:text-cyan-300 transition-colors">SQL</button>
+            <button type="button" data-skill="Power BI" data-desc="Building visual business intelligence views and KPI summaries for clear operational reporting." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Power BI</button>
+            <button type="button" data-skill="Tableau" data-desc="Visualizing trends, operational metrics, and comparative performance clearly." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Tableau</button>
+            <button type="button" data-skill="Python" data-desc="Data analysis workflows and analytical problem-solving developed through MBA Business Analytics coursework." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Python</button>
+            <button type="button" data-skill="AI in Supply Chain" data-desc="Supported by The AI-Driven Supply Chain Manager training and modern analytics exploration." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">AI in Supply Chain</button>
+            <button type="button" data-skill="Finance" data-desc="Commercial and cost awareness supported by Finance for Non-Financial Managers training." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Finance</button>
+            <button type="button" data-skill="Data Analysis & Reporting" data-desc="Turning raw operational activity into clear metrics and actionable summaries." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Data Analysis &amp; Reporting</button>
+            <button type="button" data-skill="Problem Solving & Decision-Making" data-desc="Resolving order and seller issues in live operations and leading teams at VV and M.Soc." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Problem Solving &amp; Decision-Making</button>
+            <button type="button" data-skill="Team Management & Communication" data-desc="Coordinating cross-functional teams, stakeholders, and workshops across internships and student societies." class="skill-pill px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">Team Management &amp; Communication</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Education & Verified Credentials Vault -->
+    <section id="credentials" class="space-y-6">
+      <div class="border-b border-slate-200 dark:border-[#1E293B] pb-4">
+        <div class="font-mono text-xs text-cyan-700 dark:text-cyan-400">05 // CREDENTIALS_VAULT</div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Education &amp; Certifications</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <!-- Education -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 space-y-5">
+          <div class="font-mono text-xs uppercase text-cyan-700 dark:text-cyan-400">ACADEMIC_HISTORY</div>
+          <div class="space-y-4">
+            <div class="border-l-2 border-cyan-600 dark:border-cyan-400 pl-4">
+              <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Jul 2026 – Jul 2028</div>
+              <div class="font-display font-bold text-slate-900 dark:text-white mt-0.5">MBA, Business Analytics</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300">Lovely Professional University (LPU)</div>
+            </div>
+            <div class="border-l-2 border-slate-300 dark:border-slate-700 pl-4">
+              <div class="font-mono text-xs text-slate-500 dark:text-slate-400">Aug 2023 – Jul 2026</div>
+              <div class="font-display font-bold text-slate-900 dark:text-white mt-0.5">B.Voc (Material Management)</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300">College of Vocational Studies, University of Delhi</div>
+            </div>
+            <div class="border-l-2 border-slate-300 dark:border-slate-700 pl-4">
+              <div class="font-mono text-xs text-slate-500 dark:text-slate-400">2020 – 2023</div>
+              <div class="font-display font-bold text-slate-900 dark:text-white mt-0.5">Class XII (2022–2023) &amp; Class X (2020–2021)</div>
+              <div class="text-sm text-slate-600 dark:text-slate-300">Ryan International School</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Certifications & Training -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-xs uppercase text-cyan-700 dark:text-cyan-400">CERTIFICATIONS &amp; PROFESSIONAL TRAINING</span>
+            <span class="font-mono text-xs text-slate-500 dark:text-slate-400">LinkedIn Learning</span>
+          </div>
+
+          <!-- Featured Certificate -->
+          <div class="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-4">
+            <div class="font-mono text-[11px] uppercase text-cyan-800 dark:text-cyan-300">FEATURED_CREDENTIAL</div>
+            <div class="font-display font-bold text-slate-900 dark:text-white mt-0.5">
+              CSCMP Supply Chain Foundations: Warehousing Operations Professional Certificate
+            </div>
+          </div>
+
+          <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3">Explore a Career as a Supply Chain Manager</li>
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3">Explore a Career as a Supply Chain Specialist</li>
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3">Supply Chain and Operations Management Tips — Daniel Stanton</li>
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3">The AI-Driven Supply Chain Manager — Daniel Stanton</li>
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3">Finance for Non-Financial Managers — Jim Stice &amp; Kay Stice</li>
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3">Fundamentals of Sustainable Supply Chains — Sarah Barnes-Humphrey</li>
+            <li class="rounded-lg border border-slate-200 dark:border-[#1E293B] p-3 sm:col-span-2">Supply Chain Foundations: Managing the Process — Steven Brown</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Direct Contact Panel (No Form) -->
+    <section id="connect" class="rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 sm:p-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="font-mono text-xs text-cyan-700 dark:text-cyan-400">06 // DIRECT_CHANNELS</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Let’s Talk Data &amp; Operations</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            I am actively seeking internships and entry-level roles in business analytics, operations analytics, or analytical roles in supply chain, logistics, and e-commerce. Reach out directly via email, phone, or LinkedIn.
+          </p>
+          <div class="pt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+            LOCATION: Ghaziabad, Uttar Pradesh, India
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <!-- Email -->
+          <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120] p-4 space-y-2.5">
+            <div class="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400">EMAIL</div>
+            <div class="font-mono text-sm font-medium text-slate-900 dark:text-white break-all">jainansh0234@gmail.com</div>
+            <div class="flex items-center gap-2 pt-1">
+              <a href="mailto:jainansh0234@gmail.com"
+                 class="px-3 py-1.5 rounded-lg text-xs font-mono bg-cyan-600 hover:bg-cyan-500 text-white transition-colors">
+                Send Email
+              </a>
+              <button type="button" data-copy="jainansh0234@gmail.com"
+                      class="copy-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- Phone -->
+          <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120] p-4 space-y-2.5">
+            <div class="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400">PHONE</div>
+            <div class="font-mono text-sm font-medium text-slate-900 dark:text-white">+91 8587098674</div>
+            <div class="flex items-center gap-2 pt-1">
+              <a href="tel:+918587098674"
+                 class="px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">
+                Call
+              </a>
+              <button type="button" data-copy="8587098674"
+                      class="copy-btn px-3 py-1.5 rounded-lg text-xs font-mono border border-slate-300 dark:border-slate-700 hover:border-cyan-600 dark:hover:border-cyan-400 text-slate-700 dark:text-slate-200 transition-colors">
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="rounded-xl border border-slate-200 dark:border-[#1E293B] bg-slate-50 dark:bg-[#0B1120] p-4 space-y-2.5 sm:col-span-2">
+            <div class="font-mono text-[11px] uppercase text-slate-500 dark:text-slate-400">LINKEDIN</div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="font-mono text-sm font-medium text-slate-900 dark:text-white break-all">linkedin.com/in/ansh-jain-25a2aa290</span>
+              <a href="https://www.linkedin.com/in/ansh-jain-25a2aa290" target="_blank" rel="noopener noreferrer"
+                 class="px-3.5 py-1.5 rounded-lg text-xs font-mono bg-cyan-600 hover:bg-cyan-500 text-white transition-colors">
+                Open Profile →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-[#1E293B] py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-xs text-slate-500 dark:text-slate-400">
+      <div>© 2026 ANSH JAIN // BUSINESS &amp; SUPPLY CHAIN ANALYTICS</div>
+      <a href="#overview" class="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors">↑ Back to Top</a>
+    </div>
+  </footer>
+
+  <!-- Case Study Modal -->
+  <div id="caseModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="max-w-2xl w-full rounded-2xl border border-slate-200 dark:border-[#1E293B] bg-white dark:bg-[#111827] p-6 space-y-4 shadow-xl">
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200 dark:border-[#1E293B] pb-3">
+        <div>
+          <div id="modalTag" class="font-mono text-xs text-cyan-700 dark:text-cyan-400"></div>
+          <h3 id="modalTitle" class="font-display text-xl font-bold text-slate-900 dark:text-white mt-1"></h3>
+        </div>
+        <button id="closeModal" type="button" aria-label="Close modal"
+                class="px-2.5 py-1 rounded-lg font-mono text-xs border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-cyan-600">
+          ESC / Close
+        </button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div>
+          <div class="font-mono text-xs uppercase text-slate-500 dark:text-slate-400">Business Context</div>
+          <p id="modalProblem" class="mt-1 leading-relaxed"></p>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase text-slate-500 dark:text-slate-400">Tools &amp; Analytical Approach</div>
+          <p id="modalApproach" class="mt-1 leading-relaxed"></p>
+        </div>
+        <div>
+          <div class="font-mono text-xs uppercase text-slate-500 dark:text-slate-400">Decision &amp; Operational Focus</div>
+          <p id="modalImpact" class="mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./src/portfolio.js"></script>
+</body>
+</html>
